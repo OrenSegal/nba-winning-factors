@@ -1,0 +1,7 @@
+# Commands that prove work is done. Source: .github/workflows/ci.yml.
+# .claude/hooks/fast-gates.sh runs each `fast` before git commit and git push.
+# CI runs no format, lint, type or import check, so this stack has no `fast` command and the hook runs nothing.
+stacks:
+  python:
+    setup: uv sync --locked
+    verify: uv run pytest -q
